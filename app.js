@@ -4,6 +4,12 @@
 const APP_VERSION = '1.0.0';
 const CACHE_NAME = 'healthbridge-v1';
 
+// Geolocation constants
+const MAX_LATITUDE = 90;
+const MIN_LATITUDE = -90;
+const MAX_LONGITUDE = 180;
+const MIN_LONGITUDE = -180;
+
 // ==================== //
 // State Management      //
 // ==================== //
@@ -346,6 +352,11 @@ function clearForm() {
 // ==================== //
 // Find Nearest Hospital //
 // ==================== //
+function isValidCoordinate(lat, lng) {
+    return lat >= MIN_LATITUDE && lat <= MAX_LATITUDE && 
+           lng >= MIN_LONGITUDE && lng <= MAX_LONGITUDE;
+}
+
 function findNearestHospital() {
     if (!navigator.geolocation) {
         alert('Geolocation is not supported by your browser');
@@ -361,7 +372,7 @@ function findNearestHospital() {
             const lng = position.coords.longitude;
             
             // Validate coordinates are within valid ranges
-            if (lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
+            if (isValidCoordinate(lat, lng)) {
                 // Open Google Maps with hospital search
                 const mapsUrl = `https://www.google.com/maps/search/hospitals+near+me/@${lat},${lng},15z`;
                 window.open(mapsUrl, '_blank');

@@ -47,14 +47,16 @@ self.addEventListener('fetch', (event) => {
                 // Clone the response
                 const responseToCache = response.clone();
                 
-                // Cache the fetched response
-                caches.open(CACHE_NAME)
-                    .then((cache) => {
-                        cache.put(event.request, responseToCache);
-                    })
-                    .catch((error) => {
-                        console.error('Cache put failed:', error);
-                    });
+                // Cache the fetched response (don't wait for it to complete)
+                event.waitUntil(
+                    caches.open(CACHE_NAME)
+                        .then((cache) => {
+                            return cache.put(event.request, responseToCache);
+                        })
+                        .catch((error) => {
+                            console.error('Cache put failed:', error);
+                        })
+                );
                 
                 return response;
             })
