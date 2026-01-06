@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HealthBridge - AI-Powered Healthcare for low bandwidth environments and remote patient monitoring">
+    <meta name="theme-color" content="#4285f4">
+    <title>HealthBridge - AI-Powered Healthcare</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">🏥 HealthBridge</div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#checker">Symptom Checker</a>
+                <a href="#about">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">AI-Powered Healthcare for Everyone</h1>
+                <p class="hero-subtitle">Accessible medical guidance that works even with limited connectivity</p>
+                <div class="hero-buttons">
+                    <a href="#checker" class="btn btn-primary">Check Symptoms</a>
+                    <button id="installBtn" class="btn btn-secondary" style="display: none;">Install App</button>
+                </div>
+                <div class="hero-badge">
+                    <span class="badge">🎯 Google Technology Hackathon 2026</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Built for Remote Healthcare Access</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📴</div>
+                    <h3>Offline Support</h3>
+                    <p>Works without internet connection. Save health records and sync when online.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎤</div>
+                    <h3>Voice Input</h3>
+                    <p>Speak your symptoms for hands-free, low-literacy-friendly experience.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI-Powered Analysis</h3>
+                    <p>Smart symptom analysis with urgency scoring and recommendations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Remote Monitoring</h3>
+                    <p>Track vitals and share data with healthcare providers remotely.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Symptom Checker Section -->
+    <section id="checker" class="symptom-checker">
+        <div class="container">
+            <h2 class="section-title">Symptom Checker</h2>
+            <div class="checker-card">
+                <div class="input-section">
+                    <label for="symptomText">Describe your symptoms:</label>
+                    <textarea 
+                        id="symptomText" 
+                        class="symptom-input" 
+                        placeholder="Example: I have a persistent cough and mild fever..."
+                        rows="4"></textarea>
+                    
+                    <div class="voice-controls">
+                        <button id="voiceBtn" class="btn btn-voice">
+                            <span class="voice-icon">🎤</span>
+                            <span id="voiceBtnText">Tap to Speak</span>
+                        </button>
+                        <span id="voiceStatus" class="voice-status"></span>
+                    </div>
+                </div>
+
+                <div class="checkbox-section">
+                    <label>Select symptoms you're experiencing:</label>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-item">
+                            <input type="checkbox" value="fever" class="symptom-checkbox">
+                            <span>🌡️ Fever</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" value="cough" class="symptom-checkbox">
+                            <span>😷 Cough</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" value="headache" class="symptom-checkbox">
+                            <span>🤕 Headache</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" value="fatigue" class="symptom-checkbox">
+                            <span>😴 Fatigue</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" value="nausea" class="symptom-checkbox">
+                            <span>🤢 Nausea</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" value="breathing" class="symptom-checkbox">
+                            <span>🫁 Breathing Issues</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="analyzeBtn" class="btn btn-primary btn-large">Analyze Symptoms</button>
+                    <button id="clearBtn" class="btn btn-secondary">Clear</button>
+                </div>
+
+                <div id="results" class="results" style="display: none;">
+                    <h3>Analysis Results</h3>
+                    <div id="resultsContent"></div>
+                    <button id="findHospitalBtn" class="btn btn-success btn-large">
+                        📍 Find Nearest Hospital
+                    </button>
+                    <button id="saveResultsBtn" class="btn btn-secondary">
+                        💾 Save to Records
+                    </button>
+                </div>
+            </div>
+
+            <div class="offline-indicator" id="offlineIndicator" style="display: none;">
+                <span class="offline-icon">📴</span>
+                <span>You're offline. Your data will be saved locally and synced when online.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About HealthBridge</h2>
+            <div class="about-content">
+                <p>HealthBridge is an AI-powered healthcare platform designed for low bandwidth environments and remote patient monitoring. Built for the Google Technology Hackathon 2026, it provides accessible medical guidance even in areas with limited internet connectivity.</p>
+                <p><strong>This is for educational and demonstration purposes only. Always consult with qualified healthcare professionals for medical advice.</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>🏥 HealthBridge</h4>
+                    <p>AI-Powered Healthcare for Everyone</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#home">Home</a>
+                    <a href="#checker">Symptom Checker</a>
+                    <a href="#about">About</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Project Info</h4>
+                    <p>Google Technology Hackathon 2026</p>
+                    <p>Built with ❤️ for accessible healthcare</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 HealthBridge. For educational purposes only. Not a substitute for professional medical advice.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
