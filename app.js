@@ -360,9 +360,15 @@ function findNearestHospital() {
             const lat = position.coords.latitude;
             const lng = position.coords.longitude;
             
-            // Open Google Maps with hospital search
-            const mapsUrl = `https://www.google.com/maps/search/hospitals+near+me/@${lat},${lng},15z`;
-            window.open(mapsUrl, '_blank');
+            // Validate coordinates are within valid ranges
+            if (lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
+                // Open Google Maps with hospital search
+                const mapsUrl = `https://www.google.com/maps/search/hospitals+near+me/@${lat},${lng},15z`;
+                window.open(mapsUrl, '_blank');
+            } else {
+                console.error('Invalid coordinates:', lat, lng);
+                alert('Unable to determine valid location.');
+            }
             
             elements.findHospitalBtn.textContent = '📍 Find Nearest Hospital';
             elements.findHospitalBtn.disabled = false;
